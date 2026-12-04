@@ -44,7 +44,7 @@ int main()
 	int sec_b = 0;
 	int trd_b = 0;
 
-	char** puzzle = read_file("day1_input", &size);
+	char** puzzle = read_file("day1_input.txt", &size);
 	int bins[SIZE];
 
 	for(int i = 0; i< SIZE; i++) {
