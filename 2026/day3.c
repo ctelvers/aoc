@@ -35,7 +35,7 @@ int main()
 {
 	int part1 = 0;
 	int height;
-	char** puzzle = read_file("day3-input.txt", &height);
+	char** puzzle = read_file("day3_input.txt", &height);
 	int width = strlen(puzzle[0]);
 
 	for (int y1 = 0; y1 < height; y1++) {
