@@ -77,7 +77,7 @@ int main()
 	printf("12345 [bksp] = %i\n", calculator("[bksp]", 12345));
 
 	int nbuttons;
-	char** buttons = read_file("input.txt", &nbuttons);
+	char** buttons = read_file("day5_input.txt", &nbuttons);
 
 	for (int i = 0; i < nbuttons; i++) {
 		printf("%s\n", buttons[i]);
