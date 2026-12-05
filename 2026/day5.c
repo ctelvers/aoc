@@ -64,6 +64,49 @@ int calculator(char* btn, int v) {
 	return 0;
 }
 
+void node(char** buttons, int nbuttons, int v, int d, int* nums, int* nnums) {
+	if (d < 3) {
+		for (int i = 0; i < nbuttons; i++) {
+			int r = calculator(buttons[i], v);
+			printf("%s %i, ", buttons[i], r);
+
+			bool missing = true;
+			for (int i = 0; i < *nnums; i++) {
+				if (nums[i] == r)
+					missing = false;
+			}
+			if (missing) {
+				nums[*nnums] = r;
+				(*nnums)++;
+			}
+
+
+			node(buttons, nbuttons, r, d + 1, nums, nnums);
+		}
+		printf("\n");
+	}
+}
+
+void node2(char** buttons, int nbuttons, int v, int* nums, int* nnums) {
+	bool missing = true;
+	for (int i = 0; i < *nnums; i++) {
+		if (nums[i] == v)
+			missing = false;
+	}
+	if (missing) {
+		nums[*nnums] = v;
+		(*nnums)++;
+		for (int i = 0; i < nbuttons; i++) {
+			int r = calculator(buttons[i], v);
+			if (r < 10000) {
+				node2(buttons, nbuttons, r, nums, nnums);
+			}
+		}
+		printf("\n");
+	}
+
+}
+
 
 int main()
 {
@@ -84,25 +127,37 @@ int main()
 	}
 
 	int nnums = 0;
-	int nums[1000];
+	int nums[10000];
 
-	for (int b1 = 0; b1 < nbuttons; b1++)
-		for (int b2 = 0; b2 < nbuttons; b2++)
-			for (int b3 = 0; b3 < nbuttons; b3++) {
-				int n = calculator(buttons[b1], 0);
-				n = calculator(buttons[b2], n);
-				n = calculator(buttons[b3], n);
-				printf("%s %s %s = %i\n", buttons[b1], buttons[b2], buttons[b3], n);
-				bool missing = true;
-				for (int i = 0; i < nnums; i++) {
-					if (nums[i] == n)
-						missing = false;
+	/*
+		for (int b1 = 0; b1 < nbuttons; b1++)
+			for (int b2 = 0; b2 < nbuttons; b2++)
+				for (int b3 = 0; b3 < nbuttons; b3++) {
+					int n = calculator(buttons[b1], 0);
+					n = calculator(buttons[b2], n);
+					n = calculator(buttons[b3], n);
+					printf("%s %s %s = %i\n", buttons[b1], buttons[b2], buttons[b3], n);
+					bool missing = true;
+					for (int i = 0; i < nnums; i++) {
+						if (nums[i] == n)
+							missing = false;
+					}
+					if (missing) {
+						nums[nnums] = n;
+						nnums++;
+					}
 				}
-				if (missing) {
-					nums[nnums] = n;
-					nnums++;
-				}
-			}
+		int part1 = 0;
+		for (int i = 0; i < nnums; i++) {
+			part1 += nums[i];
+		}
+
+		printf("part1 = %i\n", part1);
+
+		bool tenthousand[10000];
+	*/
+
+	node(buttons, nbuttons, 0, 0, nums, &nnums);
 
 	int part1 = 0;
 	for (int i = 0; i < nnums; i++) {
@@ -110,6 +165,16 @@ int main()
 	}
 
 	printf("part1 = %i\n", part1);
+
+	nnums = 0;
+	node2(buttons, nbuttons, 0, nums, &nnums);
+
+	int part2 = 0;
+	for (int i = 0; i < nnums; i++) {
+		part2 += nums[i];
+	}
+
+	printf("part2 = %i\n", part2);
 
 	return 0;
 }
