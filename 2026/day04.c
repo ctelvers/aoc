@@ -80,7 +80,7 @@ int process(char *p) {
 int main()
 {
 	int height;
-	char** puzzle = read_file("day4_input.txt", &height);
+	char** puzzle = read_file("day04_input.txt", &height);
 
 	int part1 = 0;
 	for(int i  = 0; i < height; i++) {

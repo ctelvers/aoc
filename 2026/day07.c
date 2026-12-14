@@ -111,7 +111,7 @@ coord* node(int nd, char** dir, char *var) {
 int main()
 {
 	int ndirections;
-	char** directions = read_file("day7_input.txt", &ndirections);
+	char** directions = read_file("day07_input.txt", &ndirections);
 	
     coord* p1 = val("+123,-456");
     printf("%i, %i\n", p1->x, p1->y);
