@@ -44,6 +44,8 @@ int main()
 	int h;
 	int slack = 0;
 	int part1 = 0;
+	int part2 = 0;
+	
 	//area of the smallest side is the slack
 
 
@@ -59,14 +61,27 @@ int main()
 			if(op3 <= slack) {
 				slack = op3;
 			}
+			
+		    int per1 = l+l+w+w;
+			int per2 = w+w+h+h;
+			int per3 = h+h+l+l;
+			int ribbon = per1;
+			if(per2 <= ribbon) {
+				ribbon = per2;
+			}
+			if(per3 <= ribbon) {
+				ribbon = per3;
+			}
 			int surface = 2*l*w + 2*w*h + 2*h*l;
 			part1 = surface + slack + part1;
 			printf("total surface area = %i\n", surface + slack);
+			int bow = l*h*w;
+			part2 = bow + ribbon + part2;
 		}
 
 
 	}
-
-	printf("part1 = %i", part1);
+	printf("part1 = %i\n", part1);
+	printf("part2 = %i\n", part2);
 	return 0;
 }
